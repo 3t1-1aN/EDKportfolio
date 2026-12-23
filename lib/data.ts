@@ -20,6 +20,8 @@ export interface Project {
   date: string;
   /** Omit for text-only cards (e.g. GitHub software list) */
   image?: string;
+  /** CSS object-position for the cover image. Omit to keep the default center crop. */
+  imagePosition?: string;
   categoryId?: string;
   tags?: string[];
   audio?: string[];
