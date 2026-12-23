@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
 import { projects } from '@/lib/data';
+import { getAllProjects } from '@/lib/get-all-projects';
 import Link from 'next/link';
 
 interface ProjectPageProps {
@@ -10,18 +11,39 @@ interface ProjectPageProps {
   };
 }
 
-export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+async function findProject(slug: string) {
+  const allProjects = await getAllProjects();
+  return (
+    allProjects.find((p) => p.slug === slug) ??
+    projects.find((p) => p.slug === slug)
+  );
 }
 
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const project = projects.find((p) => p.slug === params.slug);
+export async function generateStaticParams() {
+  const allProjects = await getAllProjects();
+  const slugs = new Set([
+    ...projects.map((project) => project.slug),
+    ...allProjects.map((project) => project.slug),
+  ]);
+  return Array.from(slugs).map((slug) => ({ slug }));
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const project = await findProject(params.slug);
 
   if (!project) {
     notFound();
   }
+
+  const gallery = [
+    ...(project.images && project.images.length > 0
+      ? project.images
+      : project.image
+        ? [project.image]
+        : []),
+    ...(project.screenshots ?? []),
+    ...(project.gallery ?? []),
+  ].filter((src, index, all) => src && all.indexOf(src) === index);
 
   return (
     <>
@@ -50,24 +72,29 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-lg aspect-video bg-gray-100 dark:bg-gray-900 mb-12">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="prose prose-lg dark:prose-invert max-w-none">
-              <p>
-                This is a detailed project page. Add your project content, case study,
-                process, and results here.
-              </p>
-            </div>
+            {gallery.length > 0 && (
+              <div className="mb-12 space-y-4">
+                {gallery.map((src, index) => (
+                  <div
+                    key={src}
+                    className="overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-900"
+                  >
+                    <img
+                      src={src}
+                      alt={
+                        index === 0
+                          ? project.title
+                          : `${project.title} photo ${index + 1}`
+                      }
+                      className="h-auto w-full object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </Container>
       </Section>
     </>
   );
 }
-
