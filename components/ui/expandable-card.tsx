@@ -25,6 +25,8 @@ interface ExpandableCardProps {
   title: string;
   /** Empty when the card has no thumbnail (e.g. GitHub-only software cards) */
   src?: string;
+  /** CSS object-position for the cover image. Defaults to center. */
+  imagePosition?: string;
   description: string;
   children?: React.ReactNode;
   className?: string;
@@ -58,6 +60,7 @@ interface ExpandableCardProps {
 export function ExpandableCard({
   title,
   src,
+  imagePosition,
   description,
   children,
   className,
@@ -393,6 +396,7 @@ export function ExpandableCard({
                                     : "w-full h-64 sm:h-80 object-cover object-center",
                                 audio && audio.length > 0 && "cursor-pointer hover:opacity-90 transition-opacity"
                               )}
+                              style={imagePosition ? { objectPosition: imagePosition } : undefined}
                             />
                             {audio && audio.length > 0 && (
                               <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 group-hover/image:opacity-100 transition-opacity">
@@ -547,6 +551,7 @@ export function ExpandableCard({
                       : "rounded-lg object-cover object-center",
                     imageClassName ?? "w-64 h-56"
                   )}
+                  style={imagePosition ? { objectPosition: imagePosition } : undefined}
                 />
               ) : (
                 <div

@@ -45,6 +45,7 @@ function ProjectCard({
       title={project.title}
       description={project.description}
       src={project.image ?? ''}
+      imagePosition={project.imagePosition}
       audio={project.audio}
       images={project.images}
       video={project.video}

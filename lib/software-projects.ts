@@ -24,6 +24,8 @@ export type MajorSoftwareProjectDef = {
   title: string;
   description: string;
   image: string;
+  /** CSS object-position for the cover. Omit to keep the default center crop. */
+  imagePosition?: string;
   video?: string[];
   screenshots?: string[];
   projectUrl?: string;
@@ -72,15 +74,23 @@ export const MAJOR_SOFTWARE_PROJECTS: MajorSoftwareProjectDef[] = [
     tags: ['Vite', 'React', 'Tailwind', 'Radix', 'Vercel', 'Gmail API', 'Google OAuth', 'OpenRouter'],
   },
   {
-    slug: 'bybaktime',
-    title: 'Bybaktime',
+    slug: 'daydock',
+    title: 'DayDock',
     description:
-      'I built Bybaktime, a task console that keeps tasks, habit bricks, and a focus timer in one place. Tasks sit in color-themed buckets (including a Journal bucket), with Flow, Quick, and Easy states, Important and Urgent toggles (Eisenhower-style), and a date, time, and duration. I can switch between Day, Week, and Month calendar views. Habit bricks stack toward milestones. The timer covers countdown, stopwatch, and focus sessions. I sign in with Google and sync to the Google Drive app-data folder, with localStorage as a fallback.',
-    // TODO: cover photo (Ethan will send photos)
-    image: 'TODO: cover photo',
-    // TODO: screenshots (Ethan will send photos)
-    screenshots: ['TODO: screenshots'],
-    projectUrl: 'https://bybaktime.vercel.app',
+      'I built DayDock, a task console that keeps tasks, habit bricks, and a focus timer in one place. Tasks sit in color-themed buckets (including a Journal bucket), with Flow, Quick, and Easy states, Important and Urgent toggles (Eisenhower-style), and a date, time, and duration. I can switch between Day, Week, and Month calendar views. Habit bricks stack toward milestones. The timer covers countdown, stopwatch, and focus sessions. I sign in with Google and sync to the Google Drive app-data folder, with localStorage as a fallback.',
+    image: '/projects/software/daydock/cover.webp',
+    imagePosition: 'left center',
+    screenshots: [
+      '/projects/software/daydock/desk.webp',
+      '/projects/software/daydock/tasks.webp',
+      '/projects/software/daydock/journal.webp',
+      '/projects/software/daydock/timeblocking.webp',
+      '/projects/software/daydock/timer.webp',
+      '/projects/software/daydock/habits.webp',
+      '/projects/software/daydock/sketch.webp',
+      '/projects/software/daydock/mobile.webp',
+    ],
+    projectUrl: 'https://daydock.work',
     tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
   },
   {
@@ -343,6 +353,7 @@ function majorDefsToProjects(defs: MajorSoftwareProjectDef[]): Project[] {
       client: '',
       date: '',
       ...(image ? { image } : {}),
+      ...(def.imagePosition ? { imagePosition: def.imagePosition } : {}),
       ...(video ? { video } : {}),
       ...(screenshots ? { screenshots } : {}),
       ...(projectUrl ? { projectUrl } : {}),
