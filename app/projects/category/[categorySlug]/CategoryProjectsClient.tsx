@@ -71,6 +71,7 @@ function ProjectCard({
       hideDescription={isPhotography}
       hideTitle={isPhotography}
       showImageFully={isPhotography}
+      containHero={Boolean(project.featured)}
     >
       {isPhotography ? (
         <>
@@ -345,6 +346,44 @@ export default function CategoryProjectsClient({
         </div>
       </ScrollAnimation>
     );
+  }
+
+  if (categoryId === 'diy-electronics') {
+    const featured = visible.filter((p) => p.featured);
+    const rest = visible.filter((p) => !p.featured);
+
+    if (featured.length > 0) {
+      return (
+        <ScrollAnimation>
+          <div className="relative max-w-7xl mx-auto">
+            <FrostedPanel
+              className="absolute -left-6 sm:-left-8 md:-left-10 -right-6 sm:-right-8 md:-right-10 z-0 rounded-3xl pointer-events-none"
+              style={{ top: '-2rem', bottom: '14rem' }}
+              aria-hidden
+            >
+              {null}
+            </FrostedPanel>
+            <div className="relative z-10 flex flex-col gap-20 sm:gap-24 pb-64 sm:pb-80 md:pb-96 lg:pb-[32rem]">
+              <section aria-labelledby="diy-major-heading">
+                <h2 id="diy-major-heading" className={subsectionTitleClass}>
+                  Major Projects
+                </h2>
+                <div className={majorGridClass}>
+                  {featured.map((project) => (
+                    <ProjectCard key={project.id} project={project} variant="major" />
+                  ))}
+                </div>
+              </section>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {rest.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </ScrollAnimation>
+      );
+    }
   }
 
   if (isSoftware) {

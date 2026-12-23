@@ -37,6 +37,8 @@ interface ExpandableCardProps {
   hideTitle?: boolean;
   /** Show full image without cropping (e.g. portrait photography) */
   showImageFully?: boolean;
+  /** Expanded single-image hero: keep the full photo and do not upscale past 800px */
+  containHero?: boolean;
   audio?: string[];
   images?: string[]; // For projects with multiple images
   video?: string[]; // For projects with video (e.g. MP4)
@@ -64,6 +66,7 @@ export function ExpandableCard({
   hideDescription,
   hideTitle,
   showImageFully,
+  containHero,
   audio,
   images,
   video,
@@ -383,9 +386,11 @@ export function ExpandableCard({
                               alt={title}
                               onClick={handleImageClick}
                               className={cn(
-                                showImageFully
-                                  ? "w-full max-h-[72vh] object-contain bg-black/20"
-                                  : "w-full h-64 sm:h-80 object-cover object-center",
+                                containHero
+                                  ? "mx-auto h-auto w-full max-w-[800px] object-contain bg-black/20"
+                                  : showImageFully
+                                    ? "w-full max-h-[72vh] object-contain bg-black/20"
+                                    : "w-full h-64 sm:h-80 object-cover object-center",
                                 audio && audio.length > 0 && "cursor-pointer hover:opacity-90 transition-opacity"
                               )}
                             />

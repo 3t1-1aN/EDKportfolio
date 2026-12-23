@@ -41,6 +41,8 @@ export interface Project {
   tool?: 'cad' | 'blender';
   /** Software category: group cards under Major / Public / Private subsections */
   softwareVisibility?: 'major' | 'public' | 'private';
+  /** DIY Electronics: show as a large major-style card at the top of the category page */
+  featured?: boolean;
 }
 
 export interface WorkflowStep {

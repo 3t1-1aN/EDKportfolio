@@ -9,7 +9,7 @@ type MechanicsInput = Pick<
   Project,
   'slug' | 'title' | 'description' | 'image' | 'images' | 'video'
 > &
-  Partial<Pick<Project, 'client' | 'date'>>;
+  Partial<Pick<Project, 'client' | 'date' | 'featured' | 'screenshots'>>;
 
 type PhotographyInput = Pick<
   Project,

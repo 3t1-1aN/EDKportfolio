@@ -35,12 +35,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  const gallery =
-    project.images && project.images.length > 0
+  const gallery = [
+    ...(project.images && project.images.length > 0
       ? project.images
       : project.image
         ? [project.image]
-        : [];
+        : []),
+    ...(project.screenshots ?? []),
+    ...(project.gallery ?? []),
+  ].filter((src, index, all) => src && all.indexOf(src) === index);
 
   return (
     <>
