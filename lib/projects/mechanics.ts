@@ -49,6 +49,19 @@ const U = {
  */
 export const mechanicsProjects: Project[] = [
   mechanicsProject({
+    slug: 'rincell-jellyroll-measurement-rig',
+    title: 'Rincell Jellyroll Measurement Rig',
+    client: 'Rincell',
+    date: 'Summer 2026',
+    description:
+      "My summer 2026 internship project at Rincell, a battery company in Fremont. The rig measures the diameter of battery jellyrolls, the rolled core of a cell. Jellyrolls vary in size, so a drill chuck holds each one while a stepper motor turns it under a digital gauge. I also wrote the Python app that reads the gauge and a balance, then saves each jellyroll's diameter and weight to a Google Sheet. The rig took me six weeks and three versions, and Rincell now uses it on the production floor.",
+    image: '/mechanics/rincell-jellyroll-measurement-rig/cover.webp',
+    images: [
+      '/mechanics/rincell-jellyroll-measurement-rig/cover.webp',
+      '/mechanics/rincell-jellyroll-measurement-rig/gallery-1.webp',
+    ],
+  }),
+  mechanicsProject({
     slug: 'kinetic-clock',
     title: 'Kinetic Clock',
     description:

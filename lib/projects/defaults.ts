@@ -8,7 +8,8 @@ type MusicInput = Pick<Project, 'slug' | 'title' | 'description' | 'audio'> & {
 type MechanicsInput = Pick<
   Project,
   'slug' | 'title' | 'description' | 'image' | 'images' | 'video'
->;
+> &
+  Partial<Pick<Project, 'client' | 'date'>>;
 
 type PhotographyInput = Pick<
   Project,
